@@ -1,0 +1,108 @@
+
+# Traffic Agent
+
+A smart traffic monitoring agent that integrates Google Maps and Calendar APIs to provide intelligent routing and scheduling assistance.
+
+## Features
+
+- **Real-time Traffic Analysis**: Get current traffic conditions and route recommendations
+- **Calendar Integration**: Sync with your calendar to optimize travel times
+- **Intelligent Planning**: AI-powered suggestions for departure times and route selection
+- **Evaluation Framework**: Built-in testing and evaluation tools for agent performance
+
+## Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/yourusername/traffic-agent.git
+cd traffic-agent
+```
+
+2. Install dependencies:
+```bash
+pip install -e .
+```
+
+3. Set up environment variables:
+```bash
+cp .env.example .env
+# Edit .env with your API keys
+```
+
+## Configuration
+
+Create a `.env` file with the following variables:
+```
+GOOGLE_MAPS_API_KEY=your_google_maps_api_key
+CALENDAR_API_KEY=your_calendar_api_key
+```
+
+## Usage
+
+### Basic Usage
+```bash
+traffic-agent
+```
+
+### Running Tests
+```bash
+pytest tests/
+```
+
+### Running Evaluations
+```bash
+python tests/eval/run_evaluation.py
+```
+
+## Project Structure
+
+```
+├── src/traffic_agent/          # Main application code
+│   ├── main.py                 # Entry point
+│   └── tools/                  # Tool implementations
+├── tests/                      # Test suite
+│   ├── eval/                   # Evaluation framework
+│   └── test_*.py              # Unit tests
+├── .kiro/specs/               # Feature specifications
+└── pyproject.toml             # Project configuration
+```
+
+## Development
+
+### Setting up Development Environment
+
+1. Create virtual environment:
+```bash
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+```
+
+2. Install development dependencies:
+```bash
+pip install -e ".[dev]"
+```
+
+### Running Tests
+```bash
+pytest tests/ -v
+```
+
+### Code Style
+This project follows PEP 8 style guidelines.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
+
+- Google Maps API for traffic data
+- Calendar APIs for scheduling integration
