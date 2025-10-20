@@ -14,7 +14,7 @@ A smart traffic monitoring agent that integrates Google Maps and Calendar APIs t
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/traffic-agent.git
+git clone https://github.com/yanglid/traffic-agent.git
 cd traffic-agent
 ```
 

@@ -7,7 +7,7 @@ Thank you for your interest in contributing to Traffic Agent! This document prov
 1. Fork the repository on GitHub
 2. Clone your fork locally:
    ```bash
-   git clone https://github.com/yourusername/traffic-agent.git
+   git clone https://github.com/yanglid/traffic-agent.git
    cd traffic-agent
    ```
 
