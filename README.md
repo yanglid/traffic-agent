@@ -26,15 +26,19 @@ pip install -e .
 3. Set up environment variables:
 ```bash
 cp .env.example .env
-# Edit .env with your API keys
+# Edit .env with your API keys - see SETUP_GUIDE.md for detailed instructions
 ```
 
 ## Configuration
 
+**📋 See [SETUP_GUIDE.md](SETUP_GUIDE.md) for detailed instructions on obtaining API keys.**
+
 Create a `.env` file with the following variables:
-```
+```bash
 GOOGLE_MAPS_API_KEY=your_google_maps_api_key
-CALENDAR_API_KEY=your_calendar_api_key
+GMAIL_USER=your.email@gmail.com
+GMAIL_APP_PASSWORD=your_gmail_app_password
+OPENAI_API_KEY=your_openai_api_key  # Optional, for evaluation
 ```
 
 ## Usage

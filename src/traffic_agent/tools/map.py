@@ -26,10 +26,10 @@ class GoogleMapsClient:
                                    will try to get from environment variable.
         """
         if api_key is None:
-            api_key = dotenv.get_key(dotenv.find_dotenv(), "GOOGLE_MAP_API_KEY")
+            api_key = dotenv.get_key(dotenv.find_dotenv(), "GOOGLE_MAPS_API_KEY")
         
         if not api_key:
-            raise ValueError("Google Maps API key is required. Set GOOGLE_MAP_API_KEY environment variable or pass api_key parameter.")
+            raise ValueError("Google Maps API key is required. Set GOOGLE_MAPS_API_KEY environment variable or pass api_key parameter.")
         
         self.client = googlemaps.Client(key=api_key)
     
