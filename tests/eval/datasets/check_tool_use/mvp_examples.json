@@ -1,0 +1,65 @@
+[
+    {
+        "id": "email_traffic_summary",
+        "inputs": {
+            "query": "get and send today's traffic summary to my primary email."
+        },
+        "outputs": {},
+        "tool_uses": [
+            "get_traffic_details",
+            "get_directions",
+            "get_alternative_routes",
+            "get_calendar_events",
+            "send_email"
+        ]
+    },
+    {
+        "id": "basic_traffic_check",
+        "inputs": {
+            "query": "What's the traffic like right now?"
+        },
+        "outputs": {},
+        "tool_uses": [
+            "get_traffic_details"
+        ]
+    },
+    {
+        "id": "route_alternatives",
+        "inputs": {
+            "query": "Show me alternative routes and email me the best option"
+        },
+        "outputs": {},
+        "tool_uses": [
+            "get_traffic_details",
+            "get_alternative_routes",
+            "get_calendar_events",
+            "send_email"
+        ]
+    },
+    {
+        "id": "morning_commute_prep",
+        "inputs": {
+            "query": "I need my morning commute report sent to my email before my first meeting"
+        },
+        "outputs": {},
+        "tool_uses": [
+            "get_traffic_details",
+            "get_directions",
+            "get_alternative_routes",
+            "get_calendar_events",
+            "send_email"
+        ]
+    },
+    {
+        "id": "traffic_with_calendar",
+        "inputs": {
+            "query": "Check traffic conditions and my calendar, then suggest when I should leave"
+        },
+        "outputs": {},
+        "tool_uses": [
+            "get_traffic_details",
+            "get_calendar_events",
+            "get_directions"
+        ]
+    }
+]

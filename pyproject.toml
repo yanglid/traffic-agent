@@ -34,6 +34,8 @@ dependencies = [
     "anthropic>=0.40.0",
     "requests>=2.31.0",
     "typing-extensions>=4.0.0",
+    "langsmith>=0.1.0",
+    "pandas>=2.0.0",
 ]
 
 [project.optional-dependencies]
@@ -54,7 +56,7 @@ Issues = "https://github.com/yanglid/traffic-agent/issues"
 traffic-agent = "traffic_agent.main:main"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "tests"]
 
 [tool.setuptools.package-dir]
 "" = "src"

@@ -3,9 +3,14 @@ Unified tools interface for the Traffic Agent.
 Provides LLM-friendly access to all available tools including maps, calendar, and other utilities.
 """
 
-from typing import Dict, List, Any, Union
+import os
+import dotenv
+from typing import Dict, List, Any, Union, Optional
 from .map import GoogleMapsClient
 from .calendar import CalendarEmailClient
+
+# Load environment variables
+dotenv.load_dotenv()
 
 
 class TrafficAgentTools:
@@ -96,19 +101,21 @@ class TrafficAgentTools:
         """
         return self.calendar_client.search_and_read_email(query)
     
-    def send_email(self, to: str, subject: str, message: str) -> str:
+    def send_email(self, subject: str, content: str, recipient: str = None) -> str:
         """
-        Send an email to a specific recipient.
+        Send an email with the given subject and content to the specified recipient.
         
         Args:
-            to (str): Recipient email address
             subject (str): Email subject
-            message (str): Email content
+            content (str): Email message content
+            recipient (str): Recipient email address (defaults to GMAIL_USER from environment)
             
         Returns:
             Success or error message
         """
-        return self.calendar_client.send_email(to, subject, message)
+        if recipient is None:
+            recipient = os.getenv("GMAIL_USER")
+        return self.calendar_client.send_email(subject, content, recipient)
     
     def get_available_tools(self) -> List[str]:
         """
@@ -144,7 +151,7 @@ class TrafficAgentTools:
             "get_calendar_events": "Retrieve calendar events from email for a specific date",
             "send_notification": "Send email notifications about traffic or schedule updates",
             "search_emails": "Search for specific emails by subject or content",
-            "send_email": "Send an email to any recipient with custom content"
+            "send_email": "Send an email with subject, content, and recipient, defaults"
         }
         return descriptions.get(tool_name, "Tool description not available")
 

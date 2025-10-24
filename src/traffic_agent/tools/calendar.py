@@ -16,6 +16,7 @@ import imaplib
 import email
 from email.header import decode_header
 import html2text
+from typing import List, Dict, Any
 
 # Load environment variables
 dotenv.load_dotenv()
@@ -216,20 +217,24 @@ class CalendarEmailClient:
                 except:
                     pass
     
-    def send_email(self, to: str, subject: str, message: str) -> str:
+    def send_email(self, subject: str, content: str, recipient: str = None) -> str:
         """
-        Send an email to the given email address with the given subject and message.
+        Send an email with the given subject and content to the specified recipient.
+        If no recipient is provided, sends to the configured Gmail user (self).
         
         Args:
-            to (str): Recipient email address
             subject (str): Email subject
-            message (str): Email message content
+            content (str): Email message content
+            recipient (str): Recipient email address (defaults to configured Gmail user)
             
         Returns:
             str: Success or error message
         """
         server = None
         try:
+            # Use self as recipient if none provided
+            to = recipient if recipient else self.gmail_user
+            
             # Connect to Gmail SMTP
             server, gmail_user = self._connect_gmail("smtp")
             
@@ -238,11 +243,11 @@ class CalendarEmailClient:
             msg['From'] = gmail_user
             msg['To'] = to
             msg['Subject'] = subject
-            msg.attach(MIMEText(message, 'plain'))
+            msg.attach(MIMEText(content, 'plain'))
             
             # Send email
             server.send_message(msg)
-            return "Email sent successfully"
+            return f"Email sent successfully to {to}"
             
         except Exception as e:
             return f"Error sending email: {e}"
@@ -260,7 +265,7 @@ class CalendarEmailClient:
         Uses pattern "My Calendar Today - MM/DD/YY" to search for calendar emails.
         
         Args:
-            date (str, optional): Date in MM/DD/YY format. If None, uses today's date.
+            date (str): Date in MM/DD/YY format. If None, uses today's date.
             
         Returns:
             list[dict]: List of calendar events from emails
@@ -282,7 +287,7 @@ class CalendarEmailClient:
         Returns:
             str: Success or error message
         """
-        return self.send_email(self.gmail_user, title, content)
+        return self.send_email(title, content)
     
     def schedule_daily_email(self, time_str: str, timezone: str = "America/Los_Angeles"):
         """
@@ -321,7 +326,7 @@ def get_events(date: str = None) -> list[dict]:
     Get calendar events for a specific date.
     
     Args:
-        date (str, optional): Date in MM/DD/YY format. If None, uses today's date.
+        date (str): Date in MM/DD/YY format. If None, uses today's date.
         
     Returns:
         list[dict]: List of calendar events
