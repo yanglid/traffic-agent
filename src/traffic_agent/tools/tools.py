@@ -101,20 +101,20 @@ class TrafficAgentTools:
         """
         return self.calendar_client.search_and_read_email(query)
     
-    def send_email(self, subject: str, content: str, recipient: str = None) -> str:
+    def send_email(self, subject: str, content: str, recipient: str = "default") -> str:
         """
         Send an email with the given subject and content to the specified recipient.
         
         Args:
             subject (str): Email subject
             content (str): Email message content
-            recipient (str): Recipient email address (defaults to GMAIL_USER from environment)
+            recipient (str): Recipient email address (use "default" for GMAIL_USER from environment)
             
         Returns:
             Success or error message
         """
-        if recipient is None:
-            recipient = os.getenv("GMAIL_USER")
+        if recipient == "default":
+            recipient = os.getenv("GMAIL_USER", "")
         return self.calendar_client.send_email(subject, content, recipient)
     
     def get_available_tools(self) -> List[str]:
@@ -151,7 +151,7 @@ class TrafficAgentTools:
             "get_calendar_events": "Retrieve calendar events from email for a specific date",
             "send_notification": "Send email notifications about traffic or schedule updates",
             "search_emails": "Search for specific emails by subject or content",
-            "send_email": "Send an email with subject, content, and recipient, defaults"
+            "send_email": "Send an email with subject, content, and recipient (use 'default' for GMAIL_USER)"
         }
         return descriptions.get(tool_name, "Tool description not available")
 

@@ -10,7 +10,7 @@ from typing import Dict, Any
 import dotenv
 from langsmith import Client
 from traffic_agent.main import TrafficAgent
-from tests.eval.datasets.eval_dataset import EvalDataset
+from tests.eval.eval_dataset import EvalDataset
 
 # Load environment variables
 dotenv.load_dotenv()

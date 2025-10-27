@@ -13,7 +13,7 @@ class EvalDataset:
     
     def __init__(self):
         """Initialize the dataset with the base path."""
-        self.base_path = Path(__file__).parent
+        self.base_path = Path(__file__).parent / "datasets"
     
     def load_json(self, dataset_name: str, filename: str) -> List[Dict[str, Any]]:
         """
