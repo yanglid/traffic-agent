@@ -3,20 +3,35 @@ My Traffic Agent - Main Entry Point
 Handles command-line interface and coordinates between agent and scheduler.
 """
 
+import datetime
 import dotenv
 import os
 import sys
+import argparse
 
 from .agent import TrafficAgent
-from .scheduler import TrafficScheduler, log_print
+from .scheduler import start_scheduler
+from .utils import get_prompt_path, log_print
 
 dotenv.load_dotenv()
 myhome = os.getenv("ORIGIN_ADDRESS")
 mywork = os.getenv("DESTINATION_ADDRESS")
 
+def run_daily_traffic_report(prompt_file='daily_traffic_report.txt'):
+    """Function to run the daily traffic report."""
+    log_print(f"🚗 Running daily traffic report at {datetime.datetime.now()}")
+    
+    # Load prompt from file
+    prompt_path = get_prompt_path(prompt_file)
+    with open(prompt_path, 'r') as f:
+        prompt = f.read().strip()
+    
+    agent = TrafficAgent(myhome, mywork)
+    agent.run(prompt)
+    log_print("✅ Daily traffic report completed")
+
 def main():
     """Main entry point for the traffic agent."""
-    import argparse
     
     # Set up argument parser
     parser = argparse.ArgumentParser(description='Traffic Agent - Smart commute assistant')
@@ -43,15 +58,13 @@ def main():
         print("Error: Minute must be between 0 and 59")
         sys.exit(1)
     
-    # Create scheduler instance
-    scheduler = TrafficScheduler(myhome, mywork)
-    
     # Check if running in scheduler mode, test mode, or one-time mode
     if args.schedule:
-        scheduler.start_scheduler(hour=args.hour, minute=args.minute, timezone=args.timezone)
+        # Start scheduler with the daily report function
+        start_scheduler(run_daily_traffic_report, hour=args.hour, minute=args.minute, timezone=args.timezone)
     elif args.test_now:
         log_print("🧪 Running daily traffic report test...")
-        scheduler.run_daily_traffic_report()
+        run_daily_traffic_report()
     else:
         # One-time run mode
         user_prompt = None
