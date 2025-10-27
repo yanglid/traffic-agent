@@ -3,7 +3,10 @@ Traffic Agent Package
 A traffic monitoring agent using Google Maps API with calendar integration.
 """
 
-from .main import TrafficAgent, main
-
 __version__ = "0.0.1"
-__all__ = ["TrafficAgent", "main"]
+
+def __getattr__(name):
+    if name == "TrafficAgent":
+        from .agent import TrafficAgent
+        return TrafficAgent
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")

@@ -48,6 +48,38 @@ OPENAI_API_KEY=your_openai_api_key  # Optional, for evaluation
 traffic-agent
 ```
 
+### Automated Weekday Scheduling
+Run the traffic agent automatically every weekday:
+
+```bash
+# Start with default time (8:45 AM Pacific)
+./src/run_scripts/start_traffic_agent_scheduler.sh
+
+# Customize schedule time with environment variables
+SCHEDULE_HOUR=9 SCHEDULE_MINUTE=30 ./src/run_scripts/start_traffic_agent_scheduler.sh
+
+# Different timezone
+SCHEDULE_TIMEZONE="America/New_York" ./src/run_scripts/start_traffic_agent_scheduler.sh
+
+# Or run directly with arguments
+python -m traffic_agent.main --schedule --hour 9 --minute 30 --timezone "America/New_York"
+```
+
+The scheduler will:
+- Run every weekday (Monday-Friday) at your specified time
+- Use `caffeinate` to prevent your computer from sleeping
+- Generate and email daily traffic reports
+- Log all activity to `logs/traffic_agent_scheduler.log`
+
+### One-time Manual Run
+```bash
+# Run with default prompt
+traffic-agent
+
+# Run with custom prompt
+traffic-agent "Check traffic and suggest best departure time for 9:30 AM meeting"
+```
+
 ### Running Tests
 ```bash
 pytest tests/
