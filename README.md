@@ -8,7 +8,7 @@ A smart traffic monitoring agent that integrates Google Maps and Calendar APIs t
 - **Real-time Traffic Analysis**: Get current traffic conditions and route recommendations
 - **Calendar Integration**: Sync with your calendar to optimize travel times
 - **Intelligent Planning**: AI-powered suggestions for departure times and route selection
-- **Evaluation Framework**: Built-in testing and evaluation tools for agent performance
+- **Evaluation Framework**: Built-in testing and performance evaluation
 
 ## Installation
 
@@ -38,7 +38,7 @@ Create a `.env` file with the following variables:
 GOOGLE_MAPS_API_KEY=your_google_maps_api_key
 GMAIL_USER=your.email@gmail.com
 GMAIL_APP_PASSWORD=your_gmail_app_password
-OPENAI_API_KEY=your_openai_api_key  # Optional, for evaluation
+OPENAI_API_KEY=your_openai_api_key  # Optional
 ```
 
 ## Usage
@@ -86,9 +86,8 @@ pytest tests/
 ```
 
 ### Running Evaluations
-```bash
-python tests/eval/run_evaluation.py
-```
+
+**📊 See [RUN_EVAL.md](tests/eval/RUN_EVAL.md) for evaluation setup and instructions.**
 
 ## Project Structure
 

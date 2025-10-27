@@ -109,28 +109,20 @@ def run_comprehensive_evaluation():
     print(f"🧪 Running comprehensive LLM-as-a-Judge evaluation")
     print(f"📊 Dataset: {dataset_name} ({num_examples} examples)")
     
-    try:
-        # Run evaluation
-        results = evaluate(
-            traffic_agent_app,
-            data=dataset_name,
-            evaluators=ALL_EVALUATORS,
-            experiment_prefix=f"comprehensive_llmaaj_{timestamp}",
-            max_concurrency=2
-        )
-        
-        # Process and display results
-        results_list = list(results)
-        _process_results(results_list)
-        
-        return results_list
-        
-    except Exception as e:
-        print(f"❌ Evaluation failed: {str(e)}")
-        import traceback
-        traceback.print_exc()
-        return None
-
+    # Run evaluation
+    results = evaluate(
+        traffic_agent_app,
+        data=dataset_name,
+        evaluators=ALL_EVALUATORS,
+        experiment_prefix=f"comprehensive_llmaaj_{timestamp}",
+        max_concurrency=2
+    )
+    
+    # Process and display results
+    results_list = list(results)
+    _process_results(results_list)
+    
+    return results_list
 
 def main():
     """Main function"""
